@@ -39,4 +39,4 @@ Folder `p09` di repository `pt-NPM` berisi `sinilai_v07.cpp`. Lihat Modul Pertem
 
 ## Deklarasi AI
 
-Tidak menggunakan AI
+Tidak Menggunakan AI
