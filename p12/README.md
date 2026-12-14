@@ -34,4 +34,4 @@ Folder `p12` di repository `pt-NPM` berisi `lab_rekursi.cpp`. Lihat Modul Pertem
 
 ## Deklarasi AI
 
-Tuliskan AI yang digunakan, prompt, dan umpan balik AI
+MENGERJAKAN TUGAS TANPA MENGGUANAKAN AI
