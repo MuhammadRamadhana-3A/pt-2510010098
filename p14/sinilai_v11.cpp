@@ -107,12 +107,12 @@ int main() {
 // "Tambah mahasiswa (0 sampai sisa): " dan "Harus bilangan bulat 0 sampai sisa. Coba lagi: ".
 int bacaJumlah(int sisa) {
     int jumlah = 0;
-    cout << "Jumlah mahasiswa (1 sampai " << MAKS << "): ";
+    cout << "Tambah mahasiswa (0 sampai " << sisa << "): ";
     cin >> jumlah;
-    while (cin.fail() || jumlah < 1 || jumlah > MAKS) {
+    while (cin.fail() || jumlah < 0 || jumlah > sisa) {
         cin.clear();
         cin.ignore(1000, '\n');
-        cout << "Harus bilangan bulat 1 sampai " << MAKS << ". Coba lagi: ";
+        cout << "Harus bilangan bulat 0 sampai " << sisa << ". Coba lagi: ";
         cin >> jumlah;
     }
     cin.ignore(1000, '\n');
@@ -337,14 +337,37 @@ void hitungSebaran(const Mahasiswa daftar[], int jumlah, int& a, int& b, int& c,
 // Memuat daftar dari berkas: satu mahasiswa per baris "npm nilai_akhir huruf nama".
 // Mengembalikan banyaknya kotak terisi; 0 kalau berkas belum ada.
 int muatDaftar(Mahasiswa daftar[], string nama_berkas) {
-    // TODO 1: buka ifstream; kalau gagal kembalikan 0; baca sampai habis (jaga MAKS):
-    // npm, nilai_akhir, huruf dengan >>, buang satu spasi, sisa baris = nama; kembalikan jumlah
-    return 0;
+    ifstream berkas(nama_berkas);
+    if (!berkas.is_open()) {
+        return 0;
+    }
+
+    int jumlah = 0;
+    while (jumlah < MAKS && berkas >> daftar[jumlah].npm) {
+        if (!(berkas >> daftar[jumlah].nilai_akhir >> daftar[jumlah].huruf)) {
+            break;
+        }
+        berkas.ignore();
+        getline(berkas, daftar[jumlah].nama);
+        jumlah++;
+    }
+
+    berkas.close();
+    return jumlah;
 }
 
 // Menyimpan seluruh daftar, menimpa isi lama. Nama paling akhir karena boleh berspasi.
 bool simpanDaftar(const Mahasiswa daftar[], int jumlah, string nama_berkas) {
-    // TODO 2: buka ofstream; kalau gagal kembalikan false; tulis satu baris per mahasiswa
-    // dengan urutan npm nilai_akhir huruf nama; tutup; kembalikan true
-    return false;
+    ofstream berkas(nama_berkas);
+    if (!berkas.is_open()) {
+        return false;
+    }
+
+    for (int i = 0; i < jumlah; i++) {
+        berkas << daftar[i].npm << " " << daftar[i].nilai_akhir << " "
+               << daftar[i].huruf << " " << daftar[i].nama << "\n";
+    }
+
+    berkas.close();
+    return true;
 }

@@ -49,4 +49,4 @@ Lihat Modul Pertemuan 14 bagian E.
 
 ## Deklarasi AI
 
-Tuliskan AI yang digunakan, prompt, dan umpan balik AI
+Tidak memakai AI
